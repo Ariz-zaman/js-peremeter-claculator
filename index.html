@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perimeter Calculator</title>
+  <style>
+    body {font-family: Arial, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background:#f5f5f5;}
+    .box {background:#fff; padding:20px; border-radius:10px; width:300px; box-shadow:0 2px 6px rgba(0,0,0,0.1); text-align:center;}
+    input, button {padding:8px; margin:8px 0; width:90%; font-size:14px;}
+    #result {margin-top:15px; font-weight:bold;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Perimeter Calculator</h2>
+    <input id="length" type="number" placeholder="Enter length">
+    <input id="width" type="number" placeholder="Enter width">
+    <button onclick="calc()">Calculate</button>
+    <div id="result">Perimeter = ?</div>
+  </div>
+
+  <script>
+    function calc(){
+      const l = parseFloat(document.getElementById('length').value);
+      const w = parseFloat(document.getElementById('width').value);
+      if(isNaN(l) || isNaN(w)){ 
+        document.getElementById('result').textContent = 'Please enter both values';
+        return;
+      }
+      const p = 2 * (l + w);
+      document.getElementById('result').textContent = 'Perimeter = ' + p;
+    }
+  </script>
+</body>
+</html>
